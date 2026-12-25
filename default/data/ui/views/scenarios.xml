@@ -1,0 +1,535 @@
+<dashboard version="2" theme="dark">
+    <label>Scenarios</label>
+    <description>Keep a scenario with its numbers, to discuss it before you change Enterprise Security.</description>
+    <definition><![CDATA[
+{
+  "title": "Scenarios",
+  "description": "Keep a scenario with its numbers, to discuss it before you change Enterprise Security.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/rba_simulator_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/rba_simulator_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/rba_simulator_for_splunk/tabs/rules_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/rba_simulator_for_splunk/rules",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/rba_simulator_for_splunk/tabs/scenarios_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/rba_simulator_for_splunk/scenarios",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/rba_simulator_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/rba_simulator_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/rba_simulator_for_splunk/icons/app_plan.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Scenarios\nKeep a scenario with its numbers, to discuss it before you change Enterprise Security.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Result": {
+            "width": 330
+          },
+          "Scenario": {
+            "width": 220
+          },
+          "Rule": {
+            "width": 320
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "save"
+      },
+      "title": "Result of the form above",
+      "description": "On the last 14 days. Keep Dry run to check, then choose Apply and Submit",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_09": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#64748B",
+          "#EAB308",
+          "#DC4E41"
+        ]
+      },
+      "dataSources": {
+        "primary": "cmp"
+      },
+      "title": "Scenarios compared"
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Scenario": {
+            "width": 220
+          },
+          "Status": {
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Rule": {
+            "width": 320
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Saved scenarios",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "Idea",
+            "value": "#3A414D"
+          },
+          {
+            "match": "To apply",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Applied",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Refused",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "Idea",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "To apply",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Applied",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Refused",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "save": {
+      "type": "ds.search",
+      "name": "save",
+      "options": {
+        "query": "| `rb_risk`\n| eval new=case(like(obj,replace(lower($ex|s$),\"[*]\",\"%\")),0,like(lower(rule),replace(lower($rule|s$),\"[*]\",\"%\")),score*$mult$/100,true(),score)\n| `rb_roll`\n| lookup rb_decided obj day OUTPUT verdict\n| stats sum(eval(if(b>=`rb_threshold`,1,0))) as alerts_now sum(eval(if(s>=$t1$,1,0))) as alerts_new sum(eval(if(b>=`rb_threshold` AND s<$t1$ AND verdict=\"Confirmed\",1,0))) as missed\n| eval name=trim($p_n|s$), rule=$rule|s$, mult=$mult$, exclude=$ex|s$, t0=`rb_threshold`, t1=$t1$, status=$p_st|s$, updated=now(), updated_by=$env:user|s$, problem=case(name=\"\" OR name=\"-\",\"Give the scenario a name\",isnull(alerts_now),\"No risk event in the last 14 days\")\n| appendpipe\n    [ where isnull(problem) AND $p_mode|s$=\"apply\"\n    | eval k=name\n    | table k name rule mult exclude t0 t1 alerts_now alerts_new missed status updated updated_by\n    | outputlookup append=true key_field=k rb_scenarios\n    | where false() ]\n| eval result=case(isnotnull(problem),\"Not saved: \".problem,$p_mode|s$=\"apply\",\"Saved\",true(),\"Dry run: nothing was written. Choose Apply, then Submit\")\n| table result name rule mult t1 alerts_now alerts_new missed status\n| rename result AS \"Result\", name AS \"Scenario\", rule AS \"Rule\", mult AS \"Score (%)\", t1 AS \"New threshold\", alerts_now AS \"Alerts now\", alerts_new AS \"Alerts in the scenario\", missed AS \"Confirmed, missed\", status AS \"Status\"",
+        "queryParameters": {
+          "earliest": "-14d@d",
+          "latest": "now"
+        }
+      }
+    },
+    "cmp": {
+      "type": "ds.search",
+      "name": "cmp",
+      "options": {
+        "query": "| inputlookup rb_scenarios\n| sort 12 alerts_new\n| table name alerts_now alerts_new missed\n| rename alerts_now AS \"Alerts now\", alerts_new AS \"Alerts in the scenario\", missed AS \"Confirmed, missed\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "list": {
+      "type": "ds.search",
+      "name": "list",
+      "options": {
+        "query": "| inputlookup rb_scenarios\n| eval updated=strftime(updated,\"%Y-%m-%d\")\n| sort 0 - updated\n| table name status rule mult exclude t1 alerts_now alerts_new missed updated updated_by\n| rename name AS \"Scenario\", status AS \"Status\", rule AS \"Rule\", mult AS \"Score (%)\", exclude AS \"Exclude\", t1 AS \"New threshold\", alerts_now AS \"Alerts now\", alerts_new AS \"Alerts in the scenario\", missed AS \"Confirmed, missed\", updated AS \"Updated\", updated_by AS \"Updated by\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_n": {
+      "type": "input.text",
+      "title": "Name",
+      "options": {
+        "token": "p_n",
+        "defaultValue": "-"
+      }
+    },
+    "in_rule": {
+      "type": "input.text",
+      "title": "Rule (* allowed)",
+      "options": {
+        "token": "rule",
+        "defaultValue": "-"
+      }
+    },
+    "in_mult": {
+      "type": "input.dropdown",
+      "title": "Its new score",
+      "options": {
+        "token": "mult",
+        "defaultValue": "50",
+        "items": [
+          {
+            "label": "0 %: rule off",
+            "value": "0"
+          },
+          {
+            "label": "25 %",
+            "value": "25"
+          },
+          {
+            "label": "50 %",
+            "value": "50"
+          },
+          {
+            "label": "75 %",
+            "value": "75"
+          },
+          {
+            "label": "100 %",
+            "value": "100"
+          },
+          {
+            "label": "125 %",
+            "value": "125"
+          },
+          {
+            "label": "150 %",
+            "value": "150"
+          },
+          {
+            "label": "200 %",
+            "value": "200"
+          }
+        ]
+      }
+    },
+    "in_ex": {
+      "type": "input.text",
+      "title": "Objects to leave out",
+      "options": {
+        "token": "ex",
+        "defaultValue": "-"
+      }
+    },
+    "in_t1": {
+      "type": "input.number",
+      "title": "New threshold",
+      "options": {
+        "token": "t1",
+        "defaultValue": 100
+      }
+    },
+    "in_st": {
+      "type": "input.dropdown",
+      "title": "Status",
+      "options": {
+        "token": "p_st",
+        "defaultValue": "Idea",
+        "items": [
+          {
+            "label": "Idea",
+            "value": "Idea"
+          },
+          {
+            "label": "To apply",
+            "value": "To apply"
+          },
+          {
+            "label": "Applied",
+            "value": "Applied"
+          },
+          {
+            "label": "Refused",
+            "value": "Refused"
+          }
+        ]
+      }
+    },
+    "in_mode": {
+      "type": "input.dropdown",
+      "title": "Mode",
+      "options": {
+        "token": "p_mode",
+        "defaultValue": "dry",
+        "items": [
+          {
+            "label": "Dry run",
+            "value": "dry"
+          },
+          {
+            "label": "Apply",
+            "value": "apply"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "p_n": {
+          "value": "-"
+        },
+        "rule": {
+          "value": "-"
+        },
+        "mult": {
+          "value": "50"
+        },
+        "ex": {
+          "value": "-"
+        },
+        "t1": {
+          "value": "100"
+        },
+        "p_st": {
+          "value": "Idea"
+        },
+        "p_mode": {
+          "value": "dry"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1098,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false,
+      "submitButton": true,
+      "submitOnDashboardLoad": true
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 134,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 162,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 14,
+          "w": 134,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 414,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 190
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 370,
+          "w": 1400,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 684,
+          "w": 1400,
+          "h": 380
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_n",
+      "in_rule",
+      "in_mult",
+      "in_ex",
+      "in_t1",
+      "in_st",
+      "in_mode"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
